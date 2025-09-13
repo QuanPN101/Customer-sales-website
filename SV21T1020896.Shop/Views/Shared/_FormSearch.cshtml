@@ -1,0 +1,42 @@
+﻿@{
+}
+@model SV21T1020896.Shop.Models.ProductSearchInput
+<form id="frmSearchInput" class="form-inline" action="~/Home/Search" method="get" style="justify-content: flex-end; padding-top: 15px; padding-right: 15px">
+    <input type="hidden" name="@nameof(Model.PageSize)" value="@Model.PageSize" />
+    <select class="form-control mr-sm-2" name="@nameof(Model.CategoryID)">
+        <option value="">Tất cả</option>
+        @foreach (var categoryName in _21T1020896.BusinessLayers.CommonDataService.ListOfCategoryName())
+        {
+            if (categoryName.CategoryID == Model.CategoryID)
+            {
+                <option selected value="@categoryName.CategoryID">@categoryName.CategoryName</option>
+            }
+            else
+            {
+                <option value="@categoryName.CategoryID">@categoryName.CategoryName</option>
+            }
+        }
+    </select>
+    
+    @* <select class="form-control mr-sm-2" name="@nameof(Model.SupplierID)">
+        <option value="">Nhà cung cấp</option>
+        @foreach (var spName in _21T1020896.BusinessLayers.CommonDataService.ListOfSupplierName())
+        {
+            if (spName.SupplierID == Model.SupplierID)
+            {
+                <option selected value="@spName.SupplierID">@spName.SupplierName</option>
+            }
+            else
+            {
+                <option value="@spName.SupplierID">@spName.SupplierName</option>
+            }
+        }
+    </select> *@
+
+    @* <input type="text" class="form-control mr-sm-2 number-separator" name="@nameof(Model.MinPrice)" value="@Model.MinPrice.ToString("N0")">
+    <input type="text" class="form-control mr-sm-2 number-separator" name="@nameof(Model.MaxPrice)" value="@Model.MaxPrice.ToString("N0")"> *@
+
+    <input name="@nameof(Model.SearchValue)" type="text" class="form-control mr-sm-2" value="@Model.SearchValue"
+                       placeholder="Nhập tên mặt hàng" autofocus="">
+    <button class="btn btn-success" type="submit">Tìm kiếm</button>
+</form>

@@ -1,0 +1,20 @@
+﻿@model IEnumerable<SV21T1020896.DomainModels.ProductAttribute>
+@{
+    Layout = null;
+}
+@foreach (var item in Model)
+{
+    <tr>
+        <td style="vertical-align:middle">@item.AttributeName</td>
+        <td style="vertical-align:middle;">@item.AttributeValue</td>
+        <td style="vertical-align:middle;">@item.DisplayOrder</td>
+        <td style="vertical-align:middle; text-align:right">
+            <a class="btn btn-xs btn-primary" href="~/Product/Attribute/@item.ProductID?method=edit&attributeId=@item.AttributeID">
+                <i class="fa fa-edit"></i>
+            </a>
+            <a class="btn btn-xs btn-danger" href="~/Product/Attribute/@item.ProductID?method=delete&attributeId=@item.AttributeID" onclick="return confirm('Xóa thuộc tính này của mặt hàng?')">
+                <i class="fa fa-trash"></i>
+            </a>
+        </td>
+    </tr>
+}

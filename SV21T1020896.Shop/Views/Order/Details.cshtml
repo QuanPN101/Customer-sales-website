@@ -1,0 +1,256 @@
+﻿@model SV21T1020896.Shop.Models.OrderDetailModel
+@{
+}
+<style>
+    .container-func-right {
+        width: 80%;
+        padding: 20px;
+    }
+
+    .form-edit-profile {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .shopping_cart_item {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+        border: 1px solid rgb(232, 232, 232);
+        justify-content: space-between;
+        padding: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 5px;
+    }
+
+    .item-img-name_product {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .header-shopping-cart {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .func-shopping-cart {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .func-shopping-cart-right {
+        width: 30%;
+        padding-left: 10px;
+        align-self: center;
+        border: 2px solid rgb(235, 235, 235);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        background-color: rgb(250, 255, 244);
+        border-radius: 10px;
+        padding: 10px;
+        
+    }
+
+    p {
+        margin: 0;
+    }
+    /*  */
+    .shipment, .time-line {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 2px solid rgb(235, 235, 235);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        padding: 10px;
+        background-color: #f0f0f0;
+    }
+
+    .p_label, .col-sm-7 {
+        color: rgb(96, 96, 96);
+        padding-bottom: 5px;
+    }
+
+    .p_info, .col-sm-5 {
+        color: rgb(31, 31, 31);
+        font-weight: bold;
+        padding-bottom: 5px;
+    }
+
+    .btn-back {
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        color: #333;
+        height: 30px;
+        border-radius: 5px;
+    }
+</style>
+<div class="container-func">
+    <div class="container-func-left">
+        @Html.Partial("~/Views/Shared/_Sidebar.cshtml")
+    </div>
+
+    <div class="container-func-right" id="func-right-container" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="display: flex; flex-direction: row;">
+            <div class="time-line" style="margin-right: 5px;">
+                <p style="color: rgb(172, 172, 172); font-weight: bold;">Time line</p>
+                @if(Model.Order?.Status == -1)
+                {
+                    <div class="row">
+                        <div class="col-sm-7" style="color: orangered">Đơn hàng đã hủy</div>
+                        <div class="col-sm-5">@Model.Order?.FinishedTime</div>
+                    </div>
+                }
+                @if (Model.Order?.Status == -2)
+                {
+                    <div class="row">
+                        <div class="col-sm-7" style="color: orangered">Đơn hàng đã bị từ chối</div>
+                        <div class="col-sm-5">@Model.Order?.FinishedTime</div>
+                    </div>
+                }
+                
+                @if(Model.Order?.Status == 4)
+                {
+                    <div class="row">
+                        <div class="col-sm-7" style="color: cornflowerblue">@(Model.Order?.FinishedTime.ToString() == "" ? "Thời điểm nhận hàng" : "Đơn hàng đã hoàn tất")</div>
+                        <div class="col-sm-5">@(Model.Order?.FinishedTime.ToString() == "" ? "---" : Model.Order?.FinishedTime)</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-sm-7" style="color: cornflowerblue">Thời điểm nhận hàng</div>
+                        <div class="col-sm-5">---</div>
+                    </div>
+                }
+                <div class="row">
+                    <div class="col-sm-7">Đang vận chuyển</div>
+                    <div class="col-sm-5">@(Model.Order?.ShippedTime.ToString() == "" ? "---" : Model.Order?.ShippedTime)</div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-7">Chờ chuyển hàng</div>
+                    <div class="col-sm-5">@(Model.Order?.AcceptTime.ToString() == "" ? "---" : Model.Order?.AcceptTime)</div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-7">Thời gian đặt hàng</div>
+                    <div class="col-sm-5">@Model.Order?.OrderTime</div>
+                </div>
+            </div>
+            <div class="shipment" style="margin-left: 5px;">
+                <p style="color: rgb(172, 172, 172); font-weight: bold;">Shipment</p>
+                <div class="info-shipper">
+                    <p class="p_label">@(Model.Order?.ShipperName.ToString() == "" ? "---" : Model.Order?.ShipperName)</p>
+                    <p class="p_info">@(Model.Order?.ShipperPhone.ToString() == "" ? "---" : Model.Order?.ShipperPhone)</p>
+                </div>
+                <div class="info-customer" style="display: flex; flex-direction: row; justify-content: space-between;">
+                    <div class="name-customer">
+                        <p class="p_label">Người nhận</p>
+                        <p class="p_info">@Model.Order?.CustomerName</p>
+                    </div>
+                    <div class="delivery-address">
+                        <p class="p_label">Địa chỉ</p>
+                        <p class="p_info">@Model.Order?.DeliveryAddress, @Model.Order?.DeliveryProvince</p>
+                    </div>
+                    <div class="phone-customer">
+                        <p class="p_label">Điện thoại</p>
+                        <p class="p_info">@Model.Order?.CustomerPhone</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="list-item-order" style="height: 240px; overflow-y: auto;">
+            @{
+                decimal totalPrice = 0;
+            }
+            @foreach (var item in Model.Details)
+            {
+                <div class="shopping_cart_item">
+                    <div class="item-img-name_product">
+                        <img src="~/images/giay.webp" alt="Avatar" style="width: 50px; height: 50px; object-fit: cover;">
+                        <div class="img-name_product" style="width:400px">
+                            <p style="margin: 0; font-size: 16px; font-weight: bold; color: #474747; max-width: 400px; word-wrap: break-word;">
+                                @item.ProductName
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-price-delete">
+                        
+                            @* @if (Model.Order?.Status == 1 || Model.Order?.Status == 2)
+                            {
+                                <div style="height: 43px; border: 1px solid #d8d8d8; border-radius: 5px;">
+                                    <button type="button" class="btn" style="font-size: 20px; font-weight: bold; border-right: 1px solid #d8d8d8" onclick="MinusQuantity(@item.ProductID)" @(item.Quantity == 1 ? "disabled" : "")>-</button>
+                                    <input type="text" id="quantity" value="@item.Quantity" min="1" style="width: 40px; text-align: center; border: none; font-size: 16px;">
+                                    <button type="button" class="btn" style="font-size: 20px; font-weight: bold; border-left: 1px solid #d8d8d8" onclick="PlusQuantity(@item.ProductID)">+</button>
+                                </div>
+                            } *@
+                        
+                    </div>
+                    <p style="margin: 0; font-weight: bold; color: gray">@item.SalePrice.ToString("N0") VND / 1 @item.Unit</p>
+
+                    <div style="display: flex; flex-direction: row; gap: 25px">
+                        @if (Model.Order?.Status == 1 || Model.Order?.Status == 2)
+                        {
+                            <a href="~/Order/DeleteDetail/@item.OrderID?productId=@item.ProductID" onclick="return confirm('Xóa mặt hàng này khỏi đơn hàng?')">
+                                <img src="~/icon/delete.svg" alt="" style="width:24px; height:24px; cursor: pointer">
+                            </a>
+                        }
+                    </div>
+                </div>
+                totalPrice += item.TotalPrice;
+            }
+
+        </div>
+        <h4 style="color: red; font-style: italic;font-weight:bold; padding-top: 10px;">Tổng cộng: @totalPrice.ToString("N0") VND</h4>
+        <div style="display: flex; justify-content: flex-end; padding-top: 20px; gap: 10px">
+            @if (Model.Order?.Status == 1 || Model.Order?.Status == 2)
+            {
+                <a href="~/Order/Cancel/@Model.Order?.OrderID" class="btn btn-warning" onclick="return confirm('Xác nhận hủy đơn hàng này?')">Hủy đơn hàng</a>
+            }
+            <button type="button" class="btn btn-light"> <a href="~/Order" style="text-decoration: none;">Quay lại</a> </button>
+        </div>
+
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $(".ajax-link").click(function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                url: $(this).prop("href"),
+                type: "GET",
+                success: function (data) {
+                    if (data !== "") {
+                        alert(data);
+                    }
+                    else {
+                        showShoppingCart();
+                    }
+                }
+            });
+        });
+        $("#frmOrderInit").submit(function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                url: $(this).prop("action"),
+                type: $(this).prop("method"),
+                data: $(this).serializeArray(),
+
+                success: function (result) {
+                    if (isNaN(result)) {
+                        $("#error-message").html(result);
+                    } else {
+                        window.location.href = "Details/" + result;
+                    }
+                }
+            });
+        });
+    });
+    // Hàm xử lý thêm sản phẩm vào giỏ hàng
+</script>

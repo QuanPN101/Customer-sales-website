@@ -1,0 +1,25 @@
+﻿@model IEnumerable<SV21T1020896.DomainModels.ProductPhoto>
+@{
+    Layout = null;
+}          
+@foreach (var item in Model)
+{
+<tr>
+    <td style="vertical-align:middle">
+        <img src="~/images/products/@item.Photo" alt="Ảnh" style="width:100px" />
+    </td>
+    <td style="vertical-align:middle;">
+            @item.Description
+    </td>
+    <td style="vertical-align:middle;">@item.DisplayOrder</td>
+    <td style="vertical-align:middle;">@item.IsHidden</td>
+    <td style="vertical-align:middle; text-align:right">
+        <a class="btn btn-xs btn-primary" href="~/Product/Photo/@item.ProductID?method=edit&photoId=@item.PhotoID">
+            <i class="fa fa-edit"></i>
+        </a>
+        <a class="btn btn-xs btn-danger" href="~/Product/Photo/@item.ProductID?method=delete&photoId=@item.PhotoID" onclick="return confirm('Xóa ảnh của mặt hàng hay không?')">
+            <i class="fa fa-trash"></i>
+        </a>
+    </td>
+</tr>
+}

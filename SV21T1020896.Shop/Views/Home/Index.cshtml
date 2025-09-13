@@ -1,0 +1,91 @@
+﻿<style>
+    .container-main{
+        padding: 15px;
+        padding-bottom: 0;
+    }
+
+    .custom-pagination {
+        display: inline-flex;
+        padding: 15px;
+        margin: 0;
+        list-style: none;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .custom-pagination li {
+        margin: 0;
+        padding: 0;
+        border-left: 1px solid #ddd; /* Viền giữa các nút */
+    }
+
+    .custom-pagination li:first-child {
+        border-left: none; /* Xóa viền nút đầu tiên */
+    }
+
+    .custom-pagination li a {
+        display: block;
+        padding: 8px 12px;
+        text-decoration: none;
+        color: #007bff; /* Màu chữ mặc định */
+        font-size: 14px;
+    }
+
+    .custom-pagination li.active a {
+        background-color: deepskyblue; /* Nền nút đang chọn */
+        color: #fff; /* Màu chữ nút đang chọn */
+        cursor: default;
+    }
+
+    .custom-pagination li a:hover {
+        background-color: #f0f0f0; /* Hiệu ứng hover */
+        color: #0056b3; /* Màu chữ khi hover */
+    }
+</style>
+@{
+    await Html.RenderPartialAsync("_FormSearch");
+}
+<div class="container-main" id="searchResult">
+
+</div>
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $(".number-separator").inputmask({
+                alias: "numeric",
+                groupSeparator: ",",
+                autoGroup: true,
+                digits: 0,
+                rightAlign: false,
+                removeMaskOnSubmit: true
+            });
+        });
+
+
+        function doSearch(page) {
+            var searchCondition = $("#frmSearchInput").serializeArray();
+            searchCondition.push({ name: "page", value: page });
+
+            var action = $("#frmSearchInput").prop("action");
+            var method = $("#frmSearchInput").prop("method");
+
+            $.ajax({
+                url: action,
+                type: method,
+                data: searchCondition,
+                success: function (data) {
+                    $("#searchResult").html(data);
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            doSearch(@Model.Page);
+            $("#frmSearchInput").submit(function (e) {
+                e.preventDefault();
+                doSearch(1);
+            });
+        });
+        
+    </script>
+}

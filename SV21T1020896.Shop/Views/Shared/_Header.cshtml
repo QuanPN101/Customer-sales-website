@@ -1,0 +1,164 @@
+﻿@using _21T1020896.BusinessLayers
+<style>
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background-color: #f8f8f8;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .shop-name {
+        font-family: 'Inter', sans-serif; /* Apply Inter font */
+        font-style: italic; /* Italic */
+        font-weight: 700; /* Medium */
+        background: linear-gradient(90deg, #FF7637, #FB57D2, #FF557F); /* Gradient color */
+        background-clip: text; /* Property for text */
+        -webkit-background-clip: text; /* For old browsers */
+        -webkit-text-fill-color: transparent; /* Ensure effect */
+        display: inline-block; /* Ensure correct application */
+        font-size: 30px;
+    }
+
+    .search-bar {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        margin: 0 20px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-bar input[type="text"] {
+        flex: 1;
+        padding: 10px 15px;
+        border: none;
+        outline: none;
+        font-size: 1rem;
+    }
+
+    .search-bar select {
+        padding: 10px;
+        border: none;
+        background-color: #f0f0f0;
+        font-size: 1rem;
+    }
+
+    .search-bar button {
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .search-bar button:hover {
+        background-color: #0056b3;
+    }
+
+    .search-bar button img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .icons {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .icon {
+        display: flex;
+        align-items: center;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .icon img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .icon span {
+        margin-left: 8px;
+        font-size: 1rem;
+        color: #333;
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -10px;
+        background-color: red;
+        color: white;
+        font-size: 0.9rem;
+        font-weight: bold;
+        padding: 2px 6px;
+        border-radius: 50%;
+    }
+
+    .user-icon img {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+    }
+
+    #shopping-cart {
+        filter: invert(38%) sepia(95%) saturate(7463%) hue-rotate(342deg) brightness(92%) contrast(93%);
+    }
+</style>
+@{
+    var userData = User.GetUserData();
+    
+}
+<header class="header">
+    <div class="shop-name"><a href="~/Home">QuanPeLA</a></div>
+    <div class="icons">
+        <a href="~/Order/ShoppingCart" style="text-decoration: none;">
+            <div class="icon">
+                <img src="~/icon/shopping-cart.svg" alt="">
+                @if(userData == null)
+                {
+                    <div class="cart-count">0</div>
+                }
+                else
+                {
+                    int cartCount = CartDataService.CountQuantity(int.Parse(userData.UserId));
+                    <div class="cart-count">@cartCount</div>
+                }
+            </div>
+        </a>
+        @{
+            if(userData != null)
+            {
+                <div class="icon dropdown">
+                    <div class="dropdown-toggle d-flex align-items-center" data-toggle="dropdown" style="text-decoration: none;">
+                        <div class="user-icon">
+                            <img src="~/icon/no-avatar.png" alt="User">
+                        </div>
+                        <span style="font-size: 14px;">@userData.DisplayName</span>
+                    </div>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="~/Account">Hồ sơ cá nhân</a>
+                        <a class="dropdown-item" href="~/Order">Theo dõi đơn hàng</a>
+                        <li><hr class="dropdown-divider"></hr></li>
+                        <a class="dropdown-item" href="~/Account/Logout">Đăng xuất</a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <a href="~/Account/Login" style="text-decoration: none;">
+                    <span>Đăng nhập</span>
+                </a>
+            }
+        }
+    </div>
+</header>

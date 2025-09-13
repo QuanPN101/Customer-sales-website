@@ -1,0 +1,79 @@
+﻿body, html {
+    margin: 0;
+    padding: 0;
+    background-color: #eeeeee;
+}
+/*body*/
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 cột đều nhau */
+    gap: 16px; /* Khoảng cách giữa các card */
+}
+
+.card {
+    width: auto; /* Chiều rộng của card */
+    border: 1px solid #eeeeee;
+    overflow: hidden; /* Ẩn nội dung thừa */
+    background: #fff; /* Nền trắng */
+    padding: 10px;
+    text-align: center; /* Canh giữa nội dung */
+    border-radius: 5px;
+}
+
+    /* Ảnh */
+    .card img {
+        width: 263.44px; /* Chiều rộng đầy đủ */
+        height: 263.44px; /* Đảm bảo tỷ lệ hình ảnh */
+        border-radius: 4px;
+        margin-bottom: 16px; /* Khoảng cách với phần nội dung bên dưới */
+        max-width: 263.44px;
+        max-height: 263.44px;
+        object-fit: cover;
+        background-color: #ebebeb;
+    }
+
+/* Tên sản phẩm */
+.home_product-name {
+    margin-bottom: 8px;
+    white-space: nowrap; /* Ngăn xuống dòng */
+    overflow: hidden; /* Ẩn phần nội dung vượt quá */
+    text-overflow: ellipsis; /* Thêm dấu ba chấm */
+    font-size: 14px; /* Kích thước chữ */
+    font-weight: bold; /* Chữ đậm */
+    color: #2f2f2f; /* Màu chữ tối */
+    text-align: left; /* Căn chữ sang trái */
+    margin: 0 0 8px; /* Bỏ khoảng cách mặc định trên và dưới */
+}
+
+/* Giá sản phẩm */
+.home_product-price {
+    margin-bottom: 16px;
+    font-weight: bold;
+    font-size: 14px; /* Kích thước chữ nhỏ hơn */
+    color: #e74c3c; /* Màu đỏ nổi bật */
+    text-align: left; /* Căn chữ sang trái */
+    margin: 0 0 8px; /* Bỏ khoảng cách mặc định trên và dưới */
+}
+
+/* Vùng nút và biểu tượng */
+.addtocart-about {
+    display: flex; /* Sắp xếp theo hàng */
+    align-items: center; /* Canh giữa dọc */
+    justify-content: space-between; /* Khoảng cách giữa */
+}
+
+    /* Nút thêm vào giỏ hàng */
+    .addtocart-about button {
+        padding: 5px 10px; /* Khoảng cách bên trong */      
+        color: white; /* Màu chữ trắng */
+        border: none; /* Bỏ viền */
+        border-radius: 3px; /* Bo góc */
+        cursor: pointer; /* Hiển thị con trỏ tay */
+    }
+
+/* Biểu tượng */
+.addtocart-about span {
+    font-size: 18px; /* Kích thước biểu tượng */
+    color: #aaa; /* Màu xám nhạt */
+    cursor: pointer;
+}

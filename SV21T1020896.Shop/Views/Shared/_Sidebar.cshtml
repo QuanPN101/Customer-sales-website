@@ -1,0 +1,96 @@
+﻿<style>
+    .top-form-profile {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%; /* Điều chỉnh theo nhu cầu */
+    }
+
+    .group-img-name-email {
+        display: flex;
+        align-items: center;
+        gap: 15px; /* Khoảng cách giữa ảnh và name-email */
+    }
+
+    .img-profile {
+        width: 50px; /* Kích thước ảnh */
+        height: 50px;
+        border-radius: 50%; /* Biến ảnh thành hình tròn */
+        object-fit: cover; /* Đảm bảo ảnh không bị méo */
+    }
+
+    .div-name-email {
+        display: flex;
+        flex-direction: column; /* Sắp xếp name và email theo chiều dọc */
+    }
+
+    .container-func {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .container-func-left {
+        width: 20%;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background-color: #f0f3ff;
+    }
+
+    .container-func-right {
+        width: 80%;
+        padding: 20px;
+        background-color: white;
+        min-height: 558px;
+    }
+
+    .form-edit-profile {
+        display: flex;
+        flex-direction: row;
+    }
+    a{
+        color: red;
+        text-decoration: none !important;
+    }
+
+    a {
+        color: #333; /* Màu mặc định */
+    }
+
+        a.active {
+            color: #007bff; /* Màu khi đang ở trên trang này */
+        }
+
+        a:hover {
+            color: #0056b3; /* Màu khi hover */
+        }
+
+    span{
+        color: black;
+    }
+</style>
+@{
+    var userData = User.GetUserData();
+}
+<div class="top-form-profile">
+    <div class="group-img-name-email">
+        <img src="~/images/no-avatar.png" alt="Avatar" class="img-profile">
+        <div class="div-name-email">
+            <p style="margin: 0; font-size: 16px; font-weight: bold;">@userData.DisplayName</p>
+            <div>
+                <span class="glyphicon glyphicon-pencil" style="color: #fbbb44;"></span>
+                <a href="~/Account/Edit" class="edit-profile-link" style="color: #fbbb44">
+                    Chỉnh sửa
+                </a></div>
+        </div>
+    </div>
+</div>
+
+<div><span class="glyphicon glyphicon-user"></span> <a href="~/Account"> Hồ sơ cá nhân</a></div>
+<div><span class="glyphicon glyphicon-shopping-cart"></span> <a href="~/Order/ShoppingCart"> Giỏ hàng</a></div>
+<div><span class="glyphicon glyphicon-search"></span> <a href="~/Order"> Tất cả đơn hàng</a></div>
+<div><span class="glyphicon glyphicon-cog"></span> <a href="~/Account/ChangePassword"> Đổi mật khẩu</a></div>
+<div><span class="glyphicon glyphicon-log-out"></span> <a href="~/Account/Logout"> Đăng xuất</a></div>

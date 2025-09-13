@@ -1,0 +1,53 @@
+﻿@model SV21T1020896.Shop.Models.CustomerOrderSearchResult
+@{
+    Layout = null;
+    int count = 0;
+}
+<div class="table-container" style="padding-top: 10px; height: 400px;max-height:400px; overflow-y: auto;">
+    <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+            <tr>
+                <th>#</th>
+                <th>Mã Đơn Hàng</th>
+                <th>Ngày đặt hàng</th>
+                <th>Đơn vị giao hàng</th>
+                <th class="highlight-status">Trạng Thái</th>
+                <th style="width:40px"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Data)
+            {
+                <input type="hidden" id="OrderID_@item.OrderID" name="@nameof(item.OrderID)" value="@item.OrderID" />
+                count++;
+                <tr>
+                    <td>@count</td>
+                    <td>DH - @item.OrderID</td>
+                    <td>@item.OrderTime.ToString("dd/MM/yyyy HH:mm:ss", new System.Globalization.CultureInfo("en-GB"))</td>
+                    <td>@(item.ShipperName == "" ? "---" : item.ShipperName)</td>
+                    <td class="highlight-status">@item.StatusDescription</td>
+                    <td>
+                        <a href="~/Order/Details/@item.OrderID" class="btn btn-info btn-xs">
+                            <i class="glyphicon glyphicon-th-list"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="text-center" style="margin: 0">
+    <ul class="pagination">
+        @for (int p = 1; p <= Model.PageCount; p++)
+        {
+            if (p == Model.Page)
+            {
+                <li class="active"><a href="#">@p</a></li>
+            }
+            else
+            {
+                <li><a href="javascript:;" onclick="doSearch(@p)">@p</a></li>
+            }
+        }
+    </ul>
+</div>

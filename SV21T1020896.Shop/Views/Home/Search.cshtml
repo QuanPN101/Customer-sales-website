@@ -1,0 +1,74 @@
+﻿@model SV21T1020896.Shop.Models.ProductSearchResult
+@{
+    Layout = null;
+}
+<h5>Tất cả <strong>@Model.RowCount</strong> sản phẩm trong <strong>@Model.PageCount</strong> trang</h5>
+<div class="grid-container">
+    @foreach (var item in Model.Data)
+    {
+        <div class="card">
+            <img src="~/images/imagesProduct/@(item.Photo == "" ? "unnamed.png" : item.Photo)" alt="Ảnh" style="background-color: lightgrey">
+            <p class="home_product-name">@item.ProductName</p>
+            <p class="home_product-price">@item.Price.ToString("N0") VND / 1 @item.Unit</p>
+            <div class="addtocart-about">
+                <div class="addtocart-about">
+                    <button class="btn btn-info" onclick="addToCart(@item.ProductID)">Thêm vào giỏ hàng</button>
+                </div>
+                <a href="~/Home/ProductDetails/@item.ProductID" style="display: inline-flex; justify-content: center; align-items: center; text-decoration: none;">
+                    <span class="glyphicon glyphicon-info-sign" style="color: gray;"></span>
+                </a>
+            </div>
+        </div>
+    }
+</div>
+<div class="text-center">
+    <ul class="pagination custom-pagination">
+        @for (int p = 1; p <= Model.PageCount; p++)
+        {
+            if (p == Model.Page)
+            {
+                <li class="active"><a href="#">@p</a></li>
+            }
+            else
+            {
+                <li><a href="javascript:;" onclick="doSearch(@p)">@p</a></li>
+            }
+        }
+    </ul>
+</div>
+<script>
+    // Hàm để cập nhật số lượng sản phẩm trong giỏ hàng
+    function updateCartCount() {
+        fetch('/Order/GetCartCount')
+            .then(response => response.json())
+            .then(data => {
+                // Cập nhật số lượng hiển thị
+                const cartCountElement = document.querySelector('.cart-count');
+                if (cartCountElement) {
+                    cartCountElement.textContent = data.count;
+                }
+            })
+            .catch(error => console.error('Error updating cart count:', error));
+    }
+
+    // Hàm xử lý thêm sản phẩm vào giỏ hàng
+    function addToCart(productId) {
+        fetch(`/Order/AddToCart?productid=${productId}`, {
+            method: 'POST',
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Thêm vào giỏ hàng thành công!');
+                updateCartCount(); // Cập nhật số lượng trong header
+            } else {
+                alert('Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng.');
+            }
+        })
+        .catch(error => console.error('Error adding to cart:', error));
+    }
+</script>
+
+
+
+

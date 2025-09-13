@@ -1,0 +1,26 @@
+﻿@{
+    Layout = null;
+}
+@model SV21T1020896.Shop.Models.ProductSearchInput
+<form id="frmSearchInput" class="form-inline" action="~/Home/Search" method="get">
+    <input type="hidden" name="@nameof(Model.PageSize)" value="@Model.PageSize" />
+    <select class="form-control mr-sm-2" name="@nameof(Model.CategoryID)">
+        <option value="">Tất cả</option>
+        @foreach (var categoryName in _21T1020896.BusinessLayers.CommonDataService.ListOfCategoryName())
+        {
+            if (categoryName.CategoryID == Model.CategoryID)
+            {
+                <option selected value="@categoryName.CategoryID">@categoryName.CategoryName</option>
+            }
+            else
+            {
+                <option value="@categoryName.CategoryID">@categoryName.CategoryName</option>
+            }
+        }
+    </select>
+    <input type="hidden" name="@nameof(Model.SupplierID)" value="@Model.SupplierID" />
+    <input class="form-control mr-sm-2 number-separator" type="text" placeholder="Giá từ" name="@nameof(Model.MinPrice)" value="@Model.MinPrice.ToString("N0")">
+    <input class="form-control mr-sm-2 number-separator" type="text" placeholder="Đến" name="@nameof(Model.MaxPrice)" value="@Model.MaxPrice.ToString("N0")">
+    <input class="form-control mr-sm-2" type="text" placeholder="Tìm theo tên sản phẩm" name="@nameof(Model.SearchValue)" value="@Model.SearchValue">
+    <button class="btn btn-success" type="submit">Tìm kiếm</button>
+</form>

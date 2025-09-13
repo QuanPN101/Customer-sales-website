@@ -1,0 +1,10 @@
+﻿@model SV21T1020896.Shop.Models.OrderDetailModel
+@{
+    Layout = null;
+}
+<ul>
+    @foreach(var item in Model.Details)
+    {
+        <li>@item.ProductName x @item.Quantity</li>
+    }
+</ul>

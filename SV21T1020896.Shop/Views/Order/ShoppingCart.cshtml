@@ -1,0 +1,220 @@
+﻿@{
+
+}
+@model SV21T1020896.DomainModels.CartItemShop
+<style>
+    .shopping_cart_item {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+        border: 1px solid rgb(232, 232, 232);
+        justify-content: space-between;
+        padding: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 5px;
+    }
+
+    .item-img-name_product {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .header-shopping-cart {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .func-shopping-cart {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .func-shopping-cart-right {
+        width: 30%;
+        padding-left: 10px;
+        align-self: center;
+        border: 2px solid rgb(235, 235, 235);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+    }
+
+    .form-control{
+        border: 1px solid rgb(235, 235, 235);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+</style>
+<div class="container-func">
+    <div class="container-func-left">
+        @Html.Partial("~/Views/Shared/_Sidebar.cshtml")
+    </div>
+    @{
+        string count = "0";
+        if (TempData["Count"] != null)
+        {
+            count = TempData["Count"].ToString();
+        }
+    }
+    <div class="container-func-right" id="func-right-container">
+        <div class="func-shopping-cart">
+            <div class="func-shopping-cart-left" style="width: 70%; padding-right: 10px;">
+                <div class="header-shopping-cart">
+                    <div>
+                        <h3 style="margin: 0;">Giỏ hàng của bạn</h3>
+                        <p style="margin: 0;">Có @count sản phẩm trong giỏ hàng</p>
+                    </div>
+                    <a href="~/Order/ClearCart" onclick="return confirm('Có muốn xóa giỏ hàng không?')">
+                        <button style="height: 30px; background-color: orangered; border: none; border-radius: 5px; color: white;">
+                            Xóa tất cả
+                        </button>
+                    </a>
+                    
+                </div>
+                <hr>
+                <!-- danh sach san pham trong gio hang -->
+                <div class="list-item" style="height: 430px; overflow-y: auto;">
+                    @{
+                        decimal totalPrice = 0;
+                    }
+                    @if(Model.CartItems.Count == 0)
+                    {
+                        <div class="alert alert-info">
+                            <strong style="font-weight: normal">Giỏ hàng của bạn đang trống! Tìm kiếm sản phẩm </strong> <a href="~/Home" style="color: coral; font-style: initial; font-weight: bold">tại đây</a>
+                        </div>
+                    }
+                    @foreach(var item in Model.CartItems)
+                    {
+                        <div class="shopping_cart_item">
+                            <div class="item-img-name_product">
+                                <img src="~/images/giay.webp" alt="Avatar" style="width: 50px; height: 50px; object-fit: cover;">
+                                <div class="img-name_product" style="width:300px">
+                                    <p style="margin: 0; font-size: 18px;font-weight:bold; color: #474747;max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width">
+                                        @item.ProductName
+                                    </p>
+                                    <p style="margin: 0; font-weight: initial; ">
+                                        @item.ProductDescription
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="item-price-delete">
+                                <div style="height: 43px; border: 1px solid #d8d8d8; border-radius: 5px;">
+                                    <button type="button" class="btn" style="font-size: 20px; font-weight: bold; border-right: 1px solid #d8d8d8" onclick="MinusQuantity(@item.ProductID)" @(item.Quantity == 1 ? "disabled" : "")>-</button>
+                                    <input type="text" id="quantity" value="@item.Quantity" min="1" style="width: 40px; text-align: center; border: none; font-size: 16px;">
+                                    <button type="button" class="btn" style="font-size: 20px; font-weight: bold; border-left: 1px solid #d8d8d8" onclick="PlusQuantity(@item.ProductID)">+</button>
+                                </div>
+                            </div>
+                            <p style="margin: 0; font-weight: bold; color: gray; width: 200px">@item.SalePrice.ToString("N0") VND / 1 @item.Unit</p>
+                            
+                            <div style="display: flex; flex-direction: row; gap: 25px">
+                                <a href="~/Order/RemoveFromCart?productID=@item.ProductID" onclick="return confirm('Có muốn xóa @item.ProductName ra khỏi giỏ hàng không?')">
+                                    <img src="~/icon/delete.svg" alt="" style="width:24px; height:24px; cursor: pointer">
+                                </a>
+                            </div>
+                        </div>
+                        totalPrice += item.TotalPrice;
+                    }
+                </div>
+            </div>
+            <div class="func-shopping-cart-right">
+                <div>
+                    <h3 style="text-align: center;">Xác nhận thông tin</h3>
+                </div>
+                <br>
+                <br>
+                <div>
+                    <form id="frmOrderInit" action="~/Order/Init" method="post">
+                        <div class="form-group">
+                            <label for="email">Tỉnh thành:</label>
+                            <select class="form-control select2" name="deliveryProvince">
+                                <option value="0">Chọn Tỉnh / Thành</option>
+                                @foreach (var province in _21T1020896.BusinessLayers.CommonDataService.ListOfProvinces())
+                                {
+                                    <option value="@province.ProvinceName">@province.ProvinceName</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pwd">Địa chỉ:</label>
+                            <input type="text" class="form-control" name="deliveryAddress" />
+                        </div>
+                        <h4 style="font-weight: bold;">Tổng cộng</h4>
+                        <p style="color: red; font-style: italic; font-size: 16px">@totalPrice.ToString("N0") VND</p>
+                        <span id="error-message" style="color: #f00; margin-top: 5px; margin-bottom: 5px"></span>
+                        <button type="submit" class="btn btn-info" style="float: right;">Đặt hàng</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $(".ajax-link").click(function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                url: $(this).prop("href"),
+                type: "GET",
+                success: function (data) {
+                    if (data !== "") {
+                        alert(data);
+                    }
+                    else {
+                        showShoppingCart();
+                    }
+                }
+            });
+        });
+        $("#frmOrderInit").submit(function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                url: $(this).prop("action"),
+                type: $(this).prop("method"),
+                data: $(this).serializeArray(),
+
+                success: function (result) {
+                    if (isNaN(result)) {
+                        $("#error-message").html(result);
+                    } else {
+                        window.location.href = "Details/" + result;
+                    }
+                }
+            });
+        });
+    });
+      // Hàm xử lý thêm sản phẩm vào giỏ hàng
+        function PlusQuantity(productId) {
+            fetch(`/Order/AddToCart?productid=${productId}`, {
+                method: 'POST',
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.reload();
+                    } else {
+                        alert('Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng.');
+                    }
+                })
+                .catch(error => console.error('Error adding to cart:', error));
+        }
+        function MinusQuantity(productId) {
+            fetch(`/Order/MinusQuantity?productid=${productId}`, {
+                method: 'POST',
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.reload();
+                    } else {
+                        alert('Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng.');
+                    }
+                })
+                .catch(error => console.error('Error adding to cart:', error));
+        }
+        
+
+</script>

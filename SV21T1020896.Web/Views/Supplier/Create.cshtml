@@ -1,0 +1,88 @@
+﻿@model SV21T1020896.DomainModels.Supplier
+@{
+}
+<div class="box box-primary">
+    <div class="box-body">
+        <form action="~/Supplier/Save" method="post">
+
+            <input type="hidden" name="@nameof(Model.SupplierID)" value="@Model.SupplierID" />
+
+            <div class="form-group">
+                <label>Tên nhà cung cấp</label>
+                <input 
+                    type="text" 
+                    class="form-control"
+                    name="@nameof(Model.SupplierName)"
+                    value="@Model.SupplierName">
+                @Html.ValidationMessage(nameof(Model.SupplierName))
+            </div>
+
+            <div class="form-group">
+                <label>Liên hệ</label>
+                <input 
+                    type="text" 
+                    class="form-control"
+                    name="@nameof(Model.ContactName)"
+                    value="@Model.ContactName">
+                @Html.ValidationMessage(nameof(Model.ContactName))
+            </div>
+
+            <div class="form-group">
+                <label>Tỉnh</label>
+                <select class="form-control" name="@nameof(Model.Provice)">
+                    <option value="">--- Tên tỉnh thành ---</option>
+                    @foreach (var province in _21T1020896.BusinessLayers.CommonDataService.ListOfProvinces())
+                    {
+                        if (province.ProvinceName == Model.Provice)
+                        {
+                            <option selected value="@province.ProvinceName">@province.ProvinceName</option>
+                        }
+                        else
+                        {
+                            <option value="@province.ProvinceName">@province.ProvinceName</option>
+                        }
+                    }
+                </select>
+                @Html.ValidationMessage(nameof(Model.Provice))
+            </div>
+
+
+            <div class="form-group">
+                <label>Địa chỉ</label>
+                <input type="text"
+                       class="form-control"
+                       name="@nameof(Model.Address)"
+                       value="@Model.Address">
+                @Html.ValidationMessage(nameof(Model.Address))
+            </div>
+
+            <div class="form-group">
+                <label>Số điện thoại</label>
+                <input type="text"
+                       class="form-control"
+                       name="@nameof(Model.Phone)"
+                       value="@Model.Phone">
+                @Html.ValidationMessage(nameof(Model.Phone))
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="text"
+                       class="form-control"
+                       name="@nameof(Model.Email)"
+                       value="@Model.Email">
+                @Html.ValidationMessage(nameof(Model.Email))
+            </div>
+
+            <div class="form-group text-right">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa fa-floppy-o"></i> Lưu
+                </button>
+                <a href="~/Supplier" class="btn btn-default" style="margin-left:10px">
+                    Quay lại
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>

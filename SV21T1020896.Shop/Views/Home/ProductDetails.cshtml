@@ -1,0 +1,182 @@
+﻿@{
+    
+}
+<style>
+    .produtc-details {
+        width: 65%;
+        padding: 20px;
+        margin: 10px auto;
+        border: 1px solid rgb(214, 214, 214);
+        background-color: white;
+        
+    }
+
+    .details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .list-img {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        width: 550px;
+        overflow-x: auto;
+        justify-content: space-between;
+    }
+
+    .details img {
+        width: 550px;
+        height: 350px;
+    }
+
+    
+
+    p {
+        margin: 0;
+    }
+
+    .list-img {
+        display: flex;
+        flex-wrap: nowrap; /* Không ngắt dòng */
+        overflow-x: auto; /* Tạo thanh cuộn ngang khi chiều rộng vượt quá */
+        max-height: 120px; /* Đặt chiều cao tối đa */
+        margin: 0; /* Loại bỏ margin xung quanh container */
+        padding: 0; /* Loại bỏ padding nếu có */
+    }
+
+        .list-img img {
+            height: 100%; /* Đảm bảo ảnh có chiều cao bằng chiều cao của container */
+            width: 25%; /* Mỗi ảnh chiếm 25% chiều rộng container (tương ứng với 4 ảnh) */
+            object-fit: cover; /* Đảm bảo ảnh không bị méo khi cắt */
+        }
+
+    .info-details {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+</style>
+@model SV21T1020896.DomainModels.Product
+@{
+
+}
+<div class="produtc-details" >
+    <h1 style="margin: 0;">
+        @Model.ProductName
+    </h1>
+    <hr>
+    <input type="hidden" id="ProductID" name="@nameof(Model.ProductID)" value="@Model.ProductID" />
+    <div style="display: flex; flex-direction: row; gap: 30px">
+        <div class="details">
+            <img src="~/images/imagesProduct/@(Model.Photo == "" ? "unnamed.png" : Model.Photo)" alt="Ảnh" style="background-color: lightgrey">
+            <div class="list-img" style="max-height: 120px; height: 120px" id="allphoto">
+                @* <img src="#" alt="Alternate Text" /> *@
+            </div>
+        </div>
+        <div class="info-details">
+            <div>
+                <p style="font-family: 16px; color: red; padding-bottom: 10px;">@Model.Price.ToString("N0") đ / @Model.Unit</p>
+                <div class="form-group">
+                    <label>Mô tả</label>
+                    <p>@Model.ProductDescription</p>
+                </div>
+                <div class="form-group">
+                    <label>Loại hàng</label>
+                    @foreach (var categoryName in _21T1020896.BusinessLayers.CommonDataService.ListOfCategoryName())
+                    {
+                        if (categoryName.CategoryID == Model.CategoryID)
+                        {
+                            <p>@categoryName.CategoryName</p>
+                        }
+                    }
+                </div>
+                <div class="form-group">
+                    <label>Nhà cung cấp</label>
+                    @foreach (var spName in _21T1020896.BusinessLayers.CommonDataService.ListOfSupplierName())
+                    {
+                        if (spName.SupplierID == Model.SupplierID)
+                        {
+                            <p>@spName.SupplierName</p>
+                        }
+                        
+                    }
+                </div>
+                <div>
+                    <label>Các thuộc tính khác</label>
+                    <div class="form-group" id="allattribute">
+
+                        @* <p>- Màu đỏ</p>
+                        <p>- Xanh da trời</p>
+                        <p>- Màu đỏ</p>
+                        <p>- Xanh da trời</p> *@
+                    </div>
+                </div>
+            </div>
+            <div style="padding-top: 10px; display: flex;flex-direction: row; gap: 10px;">
+                @* <form style="height: 42px; border: 1px solid #d8d8d8; border-radius: 5px;">
+                    <button type="button" class="btn" style="font-size: 20px; font-weight: bold; border-right: 1px solid #d8d8d8">-</button>
+                    <input type="number" value="1" min="1" style="width: 40px; text-align: center; border: none; font-size: 16px;">
+                    <button type="button" class="btn" style="font-size: 20px; font-weight: bold; border-left: 1px solid #d8d8d8">+</button>
+                </form> *@
+                <button class="btn btn-info" onclick="addToCart(@Model.ProductID)">Thêm vào giỏ hàng</button>
+                <a href="~/Home"><button class="btn btn-light" style="height: 42px;">Quay lại</button></a>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script>
+        function loadPartialView(url, data, targetDiv) {
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: data,
+                success: function (data) {
+                    $(targetDiv).html(data);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Lỗi khi tải Partial View:", error);
+                }
+            });
+        }
+
+        var productId = $("#ProductID").val();
+
+        loadPartialView('/Home/IndexPhoto', { productId: productId }, "#allphoto");
+
+        loadPartialView('/Home/IndexAttribute', { productId: productId }, "#allattribute");
+
+        // Hàm để cập nhật số lượng sản phẩm trong giỏ hàng
+        function updateCartCount() {
+            fetch('/Order/GetCartCount')
+                .then(response => response.json())
+                .then(data => {
+                    // Cập nhật số lượng hiển thị
+                    const cartCountElement = document.querySelector('.cart-count');
+                    if (cartCountElement) {
+                        cartCountElement.textContent = data.count;
+                    }
+                })
+                .catch(error => console.error('Error updating cart count:', error));
+        }
+
+        // Hàm xử lý thêm sản phẩm vào giỏ hàng
+        function addToCart(productId) {
+            fetch(`/Order/AddToCart?productid=${productId}`, {
+                method: 'POST',
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Thêm vào giỏ hàng thành công!');
+                        updateCartCount(); // Cập nhật số lượng trong header
+                    } else {
+                        alert('Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng.');
+                    }
+                })
+                .catch(error => console.error('Error adding to cart:', error));
+        }
+    </script>
+}

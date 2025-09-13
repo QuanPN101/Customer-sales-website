@@ -1,0 +1,141 @@
+﻿@model SV21T1020896.DomainModels.Customer
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuanPeLA Đăng nhập</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+        }
+
+        .login-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #6e8efb;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background: #6e8efb;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #5b78e2;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #6e8efb;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .signup-link a {
+            color: #6e8efb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Đăng ký tài khoản</h2>
+        <form action="~/Account/SaveRegister" method="post">
+            <input type="hidden" name="@nameof(Model.CustomerID)" value="@Model.CustomerID"/>
+            <div class="form-group">
+                <label>Tên đăng nhập</label>
+                <input type="text" name="email" placeholder="Email của bạn" autofocus value="@Model.Email">
+                @Html.ValidationMessage(nameof(Model.Email))
+            </div>
+            <div class="form-group">
+                <label>Họ và tên</label>
+                <input type="text" name="@nameof(Model.CustomerName)" placeholder="Họ và tên" autofocus value="@Model.CustomerName">
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" name="password" placeholder="Mật khẩu">
+            </div>
+            <div class="form-group">
+                <label for="password">Xác nhận mật khẩu</label>
+                <input type="password" name="confirmPassword" placeholder="Xác nhận mật khẩu">
+                @Html.ValidationMessage("Error", new { @style = "color:#f00; font-size: 13px;" })
+            </div>
+            <button type="submit" class="login-btn">Đăng ký</button>
+        </form>
+        <p class="signup-link">Nếu bạn đã có tài khoản? <a href="~/Account/Login">Đăng nhập</a></p>
+    </div>
+</body>
+</html>

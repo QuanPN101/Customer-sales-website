@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>_21T1020896.BusinessLayers</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SV21T1020896.DataLayers\SV21T1020896.DataLayers.csproj" />
+    <ProjectReference Include="..\SV21T1020896.DomainModels\SV21T1020896.DomainModels.csproj" />
+  </ItemGroup>
+
+</Project>

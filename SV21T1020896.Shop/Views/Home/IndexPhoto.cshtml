@@ -1,0 +1,8 @@
+﻿@model IEnumerable<SV21T1020896.DomainModels.ProductPhoto>
+@{
+    Layout = null;
+}
+@foreach(var item in Model)
+{
+    <img src="~/images/imagesProduct/@(item.Photo == "" ? "unnamed.png" : item.Photo)" alt="Ảnh" style="background-color: lightgrey">
+}

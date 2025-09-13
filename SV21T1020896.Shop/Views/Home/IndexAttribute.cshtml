@@ -1,0 +1,8 @@
+﻿@model IEnumerable<SV21T1020896.DomainModels.ProductAttribute>
+@{
+    Layout = null;
+}
+@foreach (var item in Model)
+{
+    <p>- @item.AttributeName : @item.AttributeValue</p>
+}
