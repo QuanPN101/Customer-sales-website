@@ -1,0 +1,52 @@
+# =========================
+# Visual Studio / .NET
+# =========================
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build folders
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Tt]emp/
+
+# Visual Studio generated files
+*.pdb
+*.dll
+*.exe
+*.cache
+*.dbmdl
+*.bak
+
+# Publish output
+publish/
+out/
+*.pubxml
+*.publishproj
+
+# =========================
+# Node.js
+# =========================
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# =========================
+# System files
+# =========================
+*.tmp
+*.temp
+Thumbs.db
+.DS_Store
+
+# =========================
+# Rider / VS Code
+# =========================
+.idea/
+*.sln.iml
+.vscode/
